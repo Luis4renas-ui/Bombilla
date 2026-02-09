@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Meta tags esenciales para responsividad y SEO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bombilla Interactiva - Controla una bombilla virtual con botones encender/apagar">
+    <meta name="author" content="Desarrollador Frontend">
+    
+    <!-- Título de la página -->
+    <title>Bombilla Interactiva | Control de Iluminación</title>
+    
+    <!-- Importar estilos CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Contenedor principal de la aplicación -->
+    <main class="contenedor-principal">
+        
+        <!-- Sección de título y descripción -->
+        <header class="encabezado">
+            <h1 class="titulo">💡 Bombilla Interactiva</h1>
+            <p class="descripcion">Controla la bombilla usando los botones de abajo</p>
+        </header>
+
+        <!-- Sección central con la bombilla -->
+        <section class="seccion-bombilla">
+            <!-- 
+                Elemento que representa la bombilla
+                - id="bombilla": Identificador único para acceso desde JavaScript
+                - class="bombilla": Clase para estilos CSS
+                - Inicia en estado apagado (sin clase "encendida")
+            -->
+            <div id="bombilla" class="bombilla">
+                <!-- 
+                    Elemento decorativo para el efecto de brillo
+                    Se muestra solo cuando la bombilla está encendida
+                -->
+                <div class="brillo"></div>
+            </div>
+
+            <!-- Indicador de estado -->
+            <p id="estado" class="estado-actual">Estado: Apagada</p>
+        </section>
+
+        <!-- Sección de controles (botones) -->
+        <section class="seccion-controles">
+            <!-- 
+                Botón para encender la bombilla
+                - id="btnEncender": Identificador para acceso desde JavaScript
+                - class="boton boton-encender": Clases para estilos
+                - type="button": Especifica que es un botón normal (no submit)
+            -->
+            <button 
+                id="btnEncender" 
+                class="boton boton-encender" 
+                type="button"
+                aria-label="Botón para encender la bombilla"
+            >
+                ✓ Encender
+            </button>
+
+            <!-- 
+                Botón para apagar la bombilla
+                - id="btnApagar": Identificador para acceso desde JavaScript
+                - class="boton boton-apagar": Clases para estilos
+                - type="button": Especifica que es un botón normal (no submit)
+            -->
+            <button 
+                id="btnApagar" 
+                class="boton boton-apagar" 
+                type="button"
+                aria-label="Botón para apagar la bombilla"
+            >
+                ✕ Apagar
+            </button>
+        </section>
+
+        <!-- Información adicional -->
+        <footer class="pie-pagina">
+            <p class="texto-pie">
+                Proyecto desarrollado con HTML5, CSS3 y JavaScript puro
+            </p>
+            <p class="texto-pie">
+                Última actualización: 06/02/2026
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- Importar script JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>

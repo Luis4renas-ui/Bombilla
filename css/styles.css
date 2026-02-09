@@ -1,0 +1,451 @@
+/* =====================================================
+   BOMBILLA INTERACTIVA - ESTILOS CSS
+   Proyecto: Control de bombilla con HTML, CSS y JS
+   Autor: Desarrollador Frontend
+   Fecha: 06/02/2026
+   ===================================================== */
+
+/* ===== VARIABLES CSS - DEFINICIÓN DE COLORES Y MEDIDAS ===== */
+:root {
+    /* Colores principales */
+    --color-bombilla-encendida: #FFD700;      /* Oro brillante */
+    --color-bombilla-apagada: #CCCCCC;        /* Gris claro */
+    --color-fondo: #F0F0F0;                   /* Fondo principal */
+    --color-texto: #333333;                   /* Texto oscuro */
+    --color-secundario: #FFA500;              /* Naranja */
+    --color-boton-encender: #4CAF50;          /* Verde éxito */
+    --color-boton-apagar: #E74C3C;            /* Rojo */
+    --color-sombra: rgba(0, 0, 0, 0.15);      /* Sombra */
+    
+    /* Tamaños y espaciado */
+    --tamaño-bombilla: 150px;
+    --separacion-botones: 15px;
+    --radio-esquinas: 12px;
+    
+    /* Transiciones */
+    --duracion-transicion: 0.3s;
+}
+
+/* ===== RESET Y NORMALIZACIÓN ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+/* ===== ESTILOS BASE ===== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--color-texto);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.contenedor-principal {
+    background-color: white;
+    border-radius: 25px;
+    box-shadow: 0 20px 60px var(--color-sombra);
+    padding: 40px 30px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    animation: aparecer 0.5s ease-in-out;
+}
+
+/* Animación de aparición suave */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== ENCABEZADO ===== */
+.encabezado {
+    margin-bottom: 40px;
+}
+
+.titulo {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-texto);
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.descripcion {
+    font-size: 1.1rem;
+    color: #666666;
+    font-weight: 400;
+}
+
+/* ===== SECCIÓN DE BOMBILLA ===== */
+.seccion-bombilla {
+    margin: 50px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* ===== ELEMENTO BOMBILLA ===== */
+.bombilla {
+    width: var(--tamaño-bombilla);
+    height: var(--tamaño-bombilla);
+    border-radius: 50%;
+    background-color: var(--color-bombilla-apagada);
+    position: relative;
+    cursor: pointer;
+    transition: all var(--duracion-transicion) ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #f5f5f5;
+}
+
+/* Estado: Bombilla Encendida */
+.bombilla.encendida {
+    background: radial-gradient(circle at 30% 30%, #FFEB3B, #FFD700);
+    box-shadow: 0 0 30px #FFD700, 0 0 60px rgba(255, 215, 0, 0.5), 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: parpadeo 0.3s ease;
+}
+
+/* Animación de encendido */
+@keyframes parpadeo {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Efecto de brillo (solo visible cuando está encendida) */
+.brillo {
+    width: 40%;
+    height: 40%;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    position: absolute;
+    top: 20%;
+    left: 20%;
+    opacity: 0;
+    transition: opacity var(--duracion-transicion) ease;
+}
+
+.bombilla.encendida .brillo {
+    opacity: 1;
+    animation: brillar 1.5s ease-in-out infinite;
+}
+
+/* Animación de brillo pulsante */
+@keyframes brillar {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* ===== ESTADO ACTUAL ===== */
+.estado-actual {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-texto);
+    padding: 10px 20px;
+    background-color: var(--color-fondo);
+    border-radius: var(--radio-esquinas);
+    transition: all var(--duracion-transicion) ease;
+}
+
+.bombilla.encendida ~ .estado-actual {
+    color: var(--color-secundario);
+    background-color: rgba(255, 165, 0, 0.1);
+}
+
+/* ===== SECCIÓN DE CONTROLES (BOTONES) ===== */
+.seccion-controles {
+    display: flex;
+    gap: var(--separacion-botones);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+/* ===== ESTILOS GENERALES DE BOTONES ===== */
+.boton {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radio-esquinas);
+    cursor: pointer;
+    transition: all var(--duracion-transicion) ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    min-width: 150px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto hover general */
+.boton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Efecto activo/click */
+.boton:active {
+    transform: translateY(-1px);
+}
+
+/* Efecto focus (accesibilidad) */
+.boton:focus {
+    outline: 3px solid var(--color-secundario);
+    outline-offset: 2px;
+}
+
+/* ===== BOTÓN ENCENDER ===== */
+.boton-encender {
+    background: linear-gradient(135deg, var(--color-boton-encender) 0%, #45a049 100%);
+    color: white;
+}
+
+.boton-encender:hover {
+    background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+}
+
+.boton-encender:active {
+    background: linear-gradient(135deg, #3d8b40 0%, #2d5f30 100%);
+}
+
+/* ===== BOTÓN APAGAR ===== */
+.boton-apagar {
+    background: linear-gradient(135deg, var(--color-boton-apagar) 0%, #c0392b 100%);
+    color: white;
+}
+
+.boton-apagar:hover {
+    background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+}
+
+.boton-apagar:active {
+    background: linear-gradient(135deg, #a93226 0%, #922b21 100%);
+}
+
+/* ===== PIE DE PÁGINA ===== */
+.pie-pagina {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #EEEEEE;
+    font-size: 0.9rem;
+    color: #999999;
+}
+
+.texto-pie {
+    margin: 5px 0;
+}
+
+/* ===================================================
+   MEDIA QUERIES - RESPONSIVIDAD
+   ===================================================== */
+
+/* ===== TABLET (768px a 1023px) ===== */
+@media (max-width: 1023px) {
+    .titulo {
+        font-size: 2rem;
+    }
+    
+    .contenedor-principal {
+        padding: 30px 25px;
+    }
+    
+    .boton {
+        padding: 12px 30px;
+        font-size: 1rem;
+        min-width: 140px;
+    }
+    
+    .seccion-controles {
+        gap: 12px;
+    }
+}
+
+/* ===== MOBILE (320px a 767px) ===== */
+@media (max-width: 767px) {
+    /* Ajustes generales */
+    :root {
+        --tamaño-bombilla: 120px;
+    }
+    
+    body {
+        padding: 15px;
+    }
+    
+    /* Contenedor principal */
+    .contenedor-principal {
+        padding: 25px 20px;
+        border-radius: 20px;
+        max-width: 100%;
+    }
+    
+    /* Encabezado */
+    .encabezado {
+        margin-bottom: 30px;
+    }
+    
+    .titulo {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+    }
+    
+    .descripcion {
+        font-size: 1rem;
+    }
+    
+    /* Bombilla */
+    .seccion-bombilla {
+        margin: 35px 0;
+        gap: 15px;
+    }
+    
+    .bombilla {
+        border: 3px solid #f5f5f5;
+    }
+    
+    .estado-actual {
+        font-size: 1rem;
+        padding: 8px 16px;
+    }
+    
+    /* Botones */
+    .seccion-controles {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 30px;
+    }
+    
+    .boton {
+        width: 100%;
+        padding: 14px 20px;
+        font-size: 1rem;
+        min-width: unset;
+        letter-spacing: 0.5px;
+    }
+    
+    /* Pie de página */
+    .pie-pagina {
+        margin-top: 30px;
+        padding-top: 15px;
+        font-size: 0.85rem;
+    }
+}
+
+/* ===== MOBILE PEQUEÑO (320px a 425px) ===== */
+@media (max-width: 425px) {
+    :root {
+        --tamaño-bombilla: 100px;
+    }
+    
+    .titulo {
+        font-size: 1.5rem;
+    }
+    
+    .descripcion {
+        font-size: 0.95rem;
+    }
+    
+    .contenedor-principal {
+        padding: 20px 15px;
+    }
+    
+    .boton {
+        padding: 12px 15px;
+        font-size: 0.95rem;
+    }
+    
+    .seccion-controles {
+        gap: 8px;
+    }
+}
+
+/* ===== PANTALLAS MUY GRANDES (1440px+) ===== */
+@media (min-width: 1440px) {
+    .contenedor-principal {
+        padding: 50px 40px;
+    }
+    
+    .titulo {
+        font-size: 3rem;
+    }
+    
+    :root {
+        --tamaño-bombilla: 200px;
+    }
+    
+    .boton {
+        padding: 18px 40px;
+        font-size: 1.2rem;
+        min-width: 170px;
+    }
+}
+
+/* ===== MODO OSCURO (OPCIONAL) ===== */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+    
+    .contenedor-principal {
+        background-color: #0f3460;
+        color: #ffffff;
+    }
+    
+    .titulo {
+        color: #ffffff;
+    }
+    
+    .descripcion {
+        color: #CCCCCC;
+    }
+    
+    .estado-actual {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #FFFFFF;
+    }
+    
+    .pie-pagina {
+        border-top-color: #444444;
+        color: #AAAAAA;
+    }
+}
+
+/* ===== ANIMACIONES DE TRANSICIÓN REDUCIDA ===== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
