@@ -289,25 +289,7 @@ No, este proyecto no requiere dependencias externas. Solo necesitas un navegador
 Revisa `docs/GUIA-TECNICA.md` para una explicación detallada del código.
 
 ### ¿Cómo agrego más bombillas?
-Lee `docs/ARQUITECTURA.md` para entender cómo escalar este proyecto.
-
----
-
-## 📄 Licencia
-
-Este proyecto está disponible bajo la licencia MIT. Siéntete libre de usarlo, modificarlo y distribuirlo.
-
----
-
-## 👨‍💻 Autor
-
-Proyecto creado el **06/02/2026** como ejemplo de buenas prácticas en desarrollo web frontend.
-
----
-
-## 🙏 Agradecimientos
-
-Gracias por usar y mejorar este proyecto. ¡Esperamos que te haya sido útil!
+Lee `docs/ARQUITECTURA.md` para entender cómo escalar este proyect
 
 ---
 
